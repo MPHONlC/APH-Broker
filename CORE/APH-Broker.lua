@@ -29,7 +29,7 @@ APHBroker = APHBroker or {}
 local BRK = APHBroker
 
 BRK.name = "APH-Broker"
-BRK.VERSION = "2026.11.23.23.41"
+BRK.VERSION = "2026.11.25.04.17"
 
 local DEFAULTS = {
 	autolist_enabled = true,
