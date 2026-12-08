@@ -4,7 +4,7 @@
 ## Author: |ca500f3A|r|cb400e6P|r|cc300daH|r|cd200cdO|r|ce100c1NlC|r
 ## APIVersion: 101051 101052
 ## SavedVariables: APHBroker_SV
-## DependsOn: LibAPH>=26112504
+## DependsOn: LibAPH>=26120822
 ## PCDependsOn: LibPrice>=70550
 ## ConsoleDependsOn: LibPrice>=70460
 ## OptionalDependsOn: LibAddonMenu-2.0 LibHarvensAddonSettings TamrielTradeCentre LibEsoHubPrices TSCPriceFetcher2 LibHistoire
