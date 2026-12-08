@@ -147,7 +147,7 @@ jobs:
         with:
           BNET_USERNAME: ${{ secrets.BNET_USERNAME }}
           BNET_PASSWORD: ${{ secrets.BNET_PASSWORD }}
-          addon_id: ''
+          addon_id: '1360f84c-1b05-4dc3-bd53-06c5ba4927be'
           version: ${{ steps.version.outputs.display_version }}
           zip_file: ${{ env.zip_file }}
           release_notes_file: 'bethesda-upload-text/latest_changes_bethesda.txt'
@@ -191,7 +191,7 @@ jobs:
         with:
           BNET_USERNAME: ${{ secrets.BNET_USERNAME }}
           BNET_PASSWORD: ${{ secrets.BNET_PASSWORD }}
-          addon_id: ''
+          addon_id: '1360f84c-1b05-4dc3-bd53-06c5ba4927be'
           version: ${{ steps.version.outputs.display_version }}
           zip_file: ${{ env.zip_file }}
           release_notes_file: 'bethesda-upload-text/latest_changes_bethesda.txt'

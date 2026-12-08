@@ -138,7 +138,7 @@ jobs:
         uses: m00nyONE/esoui-upload@main
         with:
           api_key: ${{ secrets.ESOUI_API_KEY }}
-          addon_id: ''
+          addon_id: '5184'
           version: ${{ steps.version.outputs.display_version }}
           zip_file: ${{ env.zip_file }}
           changelog_file: 'esoui-upload-text/CHANGELOG_BBCODE.txt'
@@ -182,7 +182,7 @@ jobs:
         uses: m00nyONE/esoui-upload@main
         with:
           api_key: ${{ secrets.ESOUI_API_KEY }}
-          addon_id: ''
+          addon_id: '5184'
           version: ${{ steps.version.outputs.display_version }}
           zip_file: ${{ env.zip_file }}
           changelog_file: 'esoui-upload-text/CHANGELOG_BBCODE.txt'
