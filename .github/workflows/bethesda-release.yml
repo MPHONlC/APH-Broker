@@ -101,10 +101,10 @@ jobs:
         with:
           addon_name: 'APH-Broker'
 
-      - name: Build addon zip (excludes anything in .build-ignore)
+      - name: Build addon zip (manifest files, BuildHash.lua, CHANGELOG.md, LICENSE.md)
         run: |
           mkdir -p /tmp/build/APH-Broker
-          rsync -a --exclude-from=.build-ignore --exclude='.*' --exclude='__*' ./ /tmp/build/APH-Broker/
+          python3 .github/scripts/build_zip.py ./ /tmp/build/APH-Broker
           cd /tmp/build && zip -r APH-Broker-${{ steps.version.outputs.display_version }}.zip APH-Broker
           echo "zip_file=/tmp/build/APH-Broker-${{ steps.version.outputs.display_version }}.zip" >> "$GITHUB_ENV"
 
