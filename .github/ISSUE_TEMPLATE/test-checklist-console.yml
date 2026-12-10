@@ -1,0 +1,77 @@
+name: "\u2705 APH-Broker Test Checklist (Console)"
+description: Run through APH-Broker's Console test checklist and report results
+title: '[TEST][Console] '
+labels:
+- testing
+assignees:
+- MPHONlC
+body:
+- type: markdown
+  attributes:
+    value: Thanks for testing **APH-Broker** on Console! Check off everything you actually tested and confirmed working. Anything broken or partly working, describe it in the notes field at the end instead of checking it off.
+- type: input
+  id: version
+  attributes:
+    label: Add-on version
+    placeholder: e.g. 2026.09.29.21.48
+  validations:
+    required: true
+- type: dropdown
+  id: platform
+  attributes:
+    label: Platform
+    options:
+    - Console (Xbox)
+    - Console (PlayStation)
+  validations:
+    required: true
+- type: checkboxes
+  id: console_tests
+  attributes:
+    label: Console tests confirmed working
+    options:
+    - label: 'Load: Enable APH-Broker in the add-ons list and load in.'
+    - label: 'Settings panel: Open APH-Broker from the game''s Add-On Settings, then type /aphbroker.'
+    - label: 'Without the menu library: Disable LibHarvensAddonSettings and load in again.'
+    - label: 'Auto List on from the start: With a fresh install of APH-Broker, open a guild trader''s sell list.'
+    - label: 'Auto List off: With Offer Auto List at guild traders unticked, open a guild trader''s sell list.'
+    - label: 'Auto List settings: Tick Offer Auto List at guild traders, then type 500, then 1,000, then abc in Lowest listing price (gold).'
+    - label: 'Auto List key: /reloadui. At the first guild trader you visit, open the sell list, then go back. Open it again.'
+    - label: 'Auto List confirmation: Press Auto List.'
+    - label: 'More than ten stacks: With more than ten priced stacks in your backpack, press Auto List, look at the dialog, then press Cancel.'
+    - label: 'Auto List cancel: Press Auto List, then Cancel.'
+    - label: 'Auto List run: Press Auto List, then List them.'
+    - label: 'Lowest listing price: Set Lowest listing price (gold) above the total of some of your stacks and press Auto List. Set it above all of them and press it again. Then set it to 0 and press it once more.'
+    - label: 'Locked items: Lock a priced item and press Auto List.'
+    - label: 'Listing slots: With fewer free listing slots than priced stacks, press Auto List. Then fill every slot and look for the key.'
+    - label: 'Auto List stops: Start a long Auto List and close the store partway. Start another one and switch to another trading guild partway.'
+    - label: 'TSC prices: Highlight a few priced items in the sell list and note the Exact Avg line TSC Price Fetcher 2 adds to each tooltip (or Item Avg when there is no Exact Avg). Then press Auto List.'
+    - label: 'Not enough gold for fees: Carry less gold than the listing fees for all your priced stacks, but enough for some, and press Auto List.'
+    - label: 'Auto List text: Open the settings and read the text at the top.'
+    - label: 'No price add-on: Disable TSC Price Fetcher 2, LibPrice and LibHistoire, /reloadui, tick Offer Auto List at guild traders and open the settings. Then open a guild trader''s sell list, press Auto List and Cancel.'
+    - label: 'Merchant price markup: With no price add-on, set Merchant price markup (%) to 0, press Auto List and Cancel. Set it to 250 and do the same. Type 37 in Type a markup (%) and do it again, then type 5000 there. Then untick Offer Auto List at guild traders and look at both.'
+    - label: 'LibPrice fallback: With no market price add-on, turn LibPrice on, /reloadui and open the settings. Then press Auto List at a guild trader.'
+    - label: 'Guild sales fallback: With no market price add-on, turn LibHistoire on and /reloadui. Open a guild trader''s sell list and press Auto List right away, then again once LibHistoire has caught up.'
+    - label: 'Fallback order: With LibPrice and LibHistoire on and no market price add-on, open the settings, then press Auto List at a guild trader.'
+    - label: 'Price add-on over fallbacks: With LibPrice and LibHistoire still on, turn TSC Price Fetcher 2 back on, /reloadui, open the settings and press Auto List with only items TSC Price Fetcher 2 has a price for in your backpack.'
+    - label: 'Market price missing: With TSC Price Fetcher 2 on and LibPrice and LibHistoire off, carry one priced item and one whose tooltip says No Price Data, and press Auto List. Cancel, add a second No Price Data item and press it again.'
+    - label: 'Market price missing, several fallbacks: Turn LibPrice and LibHistoire on, /reloadui, and press Auto List with No Price Data items: one LibPrice prices, one your guilds sold in the last 30 days, one neither has.'
+    - label: 'Every market price missing: Put your priced items in the bank, keep only No Price Data items, and press Auto List.'
+    - label: 'Market price missing, LibHistoire reading: With TSC Price Fetcher 2 and LibHistoire on and LibPrice off, /reloadui, carry a No Price Data item, open a guild trader''s sell list and press Auto List right away. Press it again once LibHistoire has caught up.'
+    - label: 'TSC still loading: Right after logging in, open a guild trader''s sell list while TSC Price Fetcher 2''s tooltips still say Loading..., and press Auto List.'
+    - label: 'Skip key: Open a guild trader''s sell list, highlight a priced item and click the right stick. Look at its tooltip, then press Auto List. Click the right stick again.'
+    - label: 'Skip list after /reloadui: Skip an item, /reloadui and open the sell list again. Then log into another character on the same account and server and open it there.'
+    - label: 'Skip line with other tooltips: With another add-on that adds lines to item tooltips running, look at a skipped item''s tooltip.'
+    - label: 'Clear skipped items: Open the settings with nothing skipped. Then skip an item, open the settings again, press Clear skipped items and confirm.'
+    - label: 'Skip list and reset: Skip an item, then reset the settings to their defaults.'
+    - label: 'Chat Logs: Turn Chat Logs off, then press Auto List and List them.'
+    - label: 'Reset to defaults: Change Lowest listing price (gold) and untick Offer Auto List at guild traders, then press the red RESET TO DEFAULTS.'
+    - label: 'Bug Report button: Open the add-on''s settings and look at the first entry, then press it.'
+    - label: 'Settings links: Open the settings and scroll down to Links. Pick Website, then No; pick it again, then Yes. Try Feedback, Translation and Donate.'
+    - label: 'Skip mark: Open a guild trader''s sell list and skip a priced item. Then open your inventory and bank. Include it again in the sell list.'
+- type: textarea
+  id: notes
+  attributes:
+    label: Anything broken, partly working, or not tested
+    description: 'One line per issue: which test, what happened instead of Expected.'
+    placeholder: 'e.g. PC-L-04 Bug report: popup opened but API version line was blank'
